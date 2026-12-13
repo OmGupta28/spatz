@@ -20,7 +20,8 @@ OPCODES := "rv_i" "rv64_i" "rv_m" "rv64_m" "rv_a" "rv_f" "rv_d" \
 # Custom extensions
 OPCODES += "unratified/rv_xdma" "unratified/rv_xrrpost" \
            "unratified/rv_xsmallfloat_h" "unratified/rv_xsmallfloat_b" \
-           "unratified/rv_xvfx" "unratified/rv_xvfwdotp"
+           "unratified/rv_xvfx" "unratified/rv_xvfwdotp" \
+		   "unratified/rv_zvw"
 
 
 # Default target
