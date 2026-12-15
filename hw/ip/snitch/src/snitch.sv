@@ -2587,7 +2587,9 @@ module snitch import snitch_pkg::*; import riscv_instr::*; #(
       riscv_instr::VCUNPACKI_V,
       riscv_instr::VCUNPACKR_V,
       riscv_instr::VDSMUL_VS,
-      riscv_instr::VDSMUL_VV: begin
+      riscv_instr::VDSMUL_VV,
+      riscv_instr::VDSMACINI_V,
+      riscv_instr::VDSMACINI_I: begin
         if (RVV) begin
           write_rd        = 1'b0;
           uses_rd         = 1'b0;
@@ -2715,7 +2717,8 @@ module snitch import snitch_pkg::*; import riscv_instr::*; #(
       riscv_instr::VSLIDEUP_VX,
       riscv_instr::VSLIDEDOWN_VX,
       riscv_instr::VSLIDE1UP_VX,
-      riscv_instr::VSLIDE1DOWN_VX: begin
+      riscv_instr::VSLIDE1DOWN_VX,
+      riscv_instr::VDSMACINI_S: begin
         if (RVV) begin
           write_rd        = 1'b0;
           uses_rd         = 1'b0;
