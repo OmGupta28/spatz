@@ -2589,7 +2589,11 @@ module snitch import snitch_pkg::*; import riscv_instr::*; #(
       riscv_instr::VDSMUL_VS,
       riscv_instr::VDSMUL_VV,
       riscv_instr::VDSMACINI_V,
-      riscv_instr::VDSMACINI_I: begin
+      riscv_instr::VDSMACINI_I,
+      riscv_instr::VDSMAC_VV,
+      riscv_instr::VDSMAC_VS,
+      riscv_instr::VDSMACO_VV,
+      riscv_instr::VDSMACO_VS: begin
         if (RVV) begin
           write_rd        = 1'b0;
           uses_rd         = 1'b0;

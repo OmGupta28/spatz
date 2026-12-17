@@ -42,6 +42,7 @@ include_directories(isa/macros/vector)
 enable_testing()
 set(SNITCH_TEST_PREFIX riscvTests-)
 
+add_snitch_test(vdsmac isa/rv64uv/vdsmac.c)
 add_snitch_test(vdsmacini isa/rv64uv/vdsmacini.c)
 add_snitch_test(vdsmul isa/rv64uv/vdsmul.c)
 add_snitch_test(vunpack isa/rv64uv/vunpack.c)
@@ -213,3 +214,15 @@ add_snitch_test(vill isa/rv64uv/vill.c)
 set_property(TEST ${SNITCH_TEST_PREFIX}rtl-vill PROPERTY WILL_FAIL TRUE)
 
 add_snitch_test(scalar isa/rv64uv/scalar.c)
+
+# theres an encoding conflict with zvw and zvqtotq extensnions
+# so this compiles zvw specifically and not zvqtotq(its anyways not supported)
+# which does not cause encoding conflict at the llvm side
+if(BUILD_TESTS)
+  foreach(name vdsmacini vdsmul vunpack vdsmac)
+    target_compile_options(test-riscvTests-${name} PRIVATE
+      -menable-experimental-extensions
+      "-march=${SPATZ_MARCH_ENCODE_ALL}_zvw0p0"
+    )
+  endforeach()
+endif()
